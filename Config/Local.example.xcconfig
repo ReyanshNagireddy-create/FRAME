@@ -1,0 +1,11 @@
+// Copy this file to Local.xcconfig and fill it in. Local.xcconfig is ignored by git.
+
+// Your Supabase project's host, without https://
+FRAME_BACKEND_HOST = your-project.supabase.co
+
+// The project's *publishable* key (sb_publishable_...). Never put a secret key here: whatever is in
+// the app can be read by anyone who has it.
+FRAME_BACKEND_PUBLISHABLE_KEY =
+
+// Your Apple developer team, to run on a device. Not needed for the simulator.
+DEVELOPMENT_TEAM =

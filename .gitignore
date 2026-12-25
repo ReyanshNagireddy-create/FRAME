@@ -1,0 +1,37 @@
+.DS_Store
+
+# Xcode
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
+.build/
+.swiftpm/
+*.xcresult
+
+# Signing and anything private stays on your machine
+Config/Local.xcconfig
+Secrets.xcconfig
+*.p8
+*.p12
+*.mobileprovision
+.env
+.env.*
+
+# Supabase CLI state
+supabase/.temp/
+supabase/.branches/
+
+# Screenshots and recordings made while checking features
+docs/*-evidence/**/*.png
+docs/*-evidence/**/*.jpg
+docs/*-evidence/**/*.mov
+docs/*-evidence/**/*.mp4
+
+# Working notes: briefs, plans and progress logs
+docs/catalog-requirements-checklist.md
+docs/cinema-evidence/IPHONE-TESTING.md
+docs/frillion/FRILLION_*.md
+docs/frillion-evidence/
+docs/intelligence/
+docs/superpowers/

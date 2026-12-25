@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>com.framecinema.FRAME.auth</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>frame</string>
+			</array>
+		</dict>
+	</array>
+	<key>FRAMEAccountProvider</key>
+	<string>local</string>
+	<key>FRAMEBackendHost</key>
+	<string>$(FRAME_BACKEND_HOST)</string>
+	<key>FRAMEBackendPublishableKey</key>
+	<string>$(FRAME_BACKEND_PUBLISHABLE_KEY)</string>
+	<key>UILaunchScreen</key>
+	<dict>
+		<key>UIColorName</key>
+		<string>LaunchBackground</string>
+		<key>UIImageName</key>
+		<string>LaunchMark</string>
+		<key>UIImageRespectsSafeAreaInsets</key>
+		<false/>
+	</dict>
+	<key>UIAppFonts</key>
+	<array>
+		<string>ShareTechMono-Regular.ttf</string>
+	</array>
+</dict>
+</plist>

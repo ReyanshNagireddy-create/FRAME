@@ -1,0 +1,10 @@
+// Settings that differ from one developer to the next. The defaults are empty: FRAME builds and
+// runs, and says its catalog isn't set up.
+//
+// To use your own values, copy Local.example.xcconfig to Local.xcconfig (ignored by git).
+
+FRAME_BACKEND_HOST =
+FRAME_BACKEND_PUBLISHABLE_KEY =
+DEVELOPMENT_TEAM =
+
+#include? "Local.xcconfig"
