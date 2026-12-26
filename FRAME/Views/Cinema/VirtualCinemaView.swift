@@ -128,8 +128,11 @@ struct VirtualCinemaView: View {
             )
             // RealityView keeps drawing for the orientation it was built in, so the room would
             // appear turned on its side after a rotation. Rebuild it instead: the trailer keeps
-            // playing (its player lives outside the view), and the lights stay as they were.
+            // playing (its player lives outside the view), and the lights stay as they were. The
+            // swap is immediate: fading would keep the old room beside the new one, and the picture
+            // could stay frozen until the next touch.
             .id(isLandscape)
+            .transition(.identity)
             .ignoresSafeArea()
             .onTapGesture {
                 controlsVisible.toggle()
