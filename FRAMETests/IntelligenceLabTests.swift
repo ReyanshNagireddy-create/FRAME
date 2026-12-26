@@ -257,6 +257,17 @@ final class IntelligenceLabTests: XCTestCase {
 
     // MARK: Blind Premiere
 
+    func testALongOneWordTitleIsHiddenHoweverItIsWritten() {
+        XCTAssertEqual(
+            BlindPremiereService.conceal(["Interstellar"], in: "They cross the distances of interstellar space."),
+            "They cross the distances of this story space."
+        )
+        XCTAssertEqual(
+            BlindPremiereService.conceal(["Alien"], in: "They find an alien ship."), "They find an alien ship.",
+            "A short everyday word doesn't give a film away"
+        )
+    }
+
     func testTheTitleStaysHiddenAndTheStoryReadsNormally() {
         XCTAssertEqual(
             BlindPremiereService.conceal(["Jurassic Park"], in: "When Ellie Sattler visits Paris, she uncovers a plot. Jurassic Park will never be the same."),

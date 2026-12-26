@@ -22,12 +22,13 @@ enum BlindPremiereService {
         }
         var text = synopsis
         for name in hidden.sorted(by: { $0.count > $1.count }) {
-            // A one-word title ("Her", "Up") is also an ordinary word: only its written form counts,
-            // and a very short one isn't taken from the start of a sentence.
-            let isPhrase = name.contains(" ")
+            // A short one-word title ("Her", "Up") is also an ordinary word: only its written form
+            // counts, and a very short one isn't taken from the start of a sentence. A longer one
+            // ("Interstellar") gives the film away however it's written.
+            let isDistinctive = name.contains(" ") || name.count >= 6
             let sentenceStart = name.count <= 3 ? #"(?<!^)(?<![.!?]\s)"# : ""
             let pattern = sentenceStart + #"(?<![\p{L}\p{N}])"# + NSRegularExpression.escapedPattern(for: name) + #"(?![\p{L}\p{N}])"#
-            text = text.replacingOccurrences(of: pattern, with: "this story", options: isPhrase ? [.regularExpression, .caseInsensitive] : .regularExpression)
+            text = text.replacingOccurrences(of: pattern, with: "this story", options: isDistinctive ? [.regularExpression, .caseInsensitive] : .regularExpression)
         }
         return text == synopsis ? text : capitalizingSentences(text)
     }
