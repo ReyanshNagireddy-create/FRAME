@@ -3,10 +3,10 @@ import XCTest
 
 @testable import FRAME
 
-/// FRAME Intelligence, Phase 2 screens: Aftertaste, Prediction Lab, Blind Premiere and where they
+/// FRAME Intelligence, the screens of its tools: Aftertaste, Prediction Lab, Blind Premiere and where they
 /// connect. All data here is synthetic and exists only in these tests.
 @MainActor
-final class IntelligencePhase2FeatureTests: XCTestCase {
+final class IntelligenceLabFeatureTests: XCTestCase {
     private let day: TimeInterval = 24 * 60 * 60
     private let now = Date(timeIntervalSince1970: 1_800_000_000)
     private var utc: Calendar {
@@ -16,7 +16,7 @@ final class IntelligencePhase2FeatureTests: XCTestCase {
     }
 
     private func temporaryClient() -> IntelligenceClient {
-        .store(IntelligenceStore(root: URL.temporaryDirectory.appending(component: "Phase2Features-\(UUID().uuidString)")))
+        .store(IntelligenceStore(root: URL.temporaryDirectory.appending(component: "IntelligenceLabFeatures-\(UUID().uuidString)")))
     }
 
     private func title(_ id: Int, _ name: String, genres: [Genre] = [.drama], synopsis: String? = nil) -> Title {

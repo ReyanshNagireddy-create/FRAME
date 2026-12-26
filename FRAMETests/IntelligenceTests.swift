@@ -3,8 +3,8 @@ import XCTest
 
 @testable import FRAME
 
-/// FRAME Intelligence, Phase 1: traits with provenance, similarity, the taste model, local
-/// and storage. All data here is synthetic and lives only in these tests.
+/// FRAME Intelligence, the foundations: traits with provenance, similarity, the taste model and
+/// storage. All data here is synthetic and lives only in these tests.
 @MainActor
 final class IntelligenceTests: XCTestCase {
     private let now = Date(timeIntervalSince1970: 1_800_000_000)

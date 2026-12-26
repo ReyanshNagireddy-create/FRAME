@@ -3,9 +3,9 @@ import XCTest
 
 @testable import FRAME
 
-/// FRAME Intelligence, Phase 2 logic: Aftertaste, Prediction Lab and Blind Premiere. All data here
+/// FRAME Intelligence, the logic behind its tools: Aftertaste, Prediction Lab and Blind Premiere. All data here
 /// is synthetic and exists only in these tests.
-final class IntelligencePhase2Tests: XCTestCase {
+final class IntelligenceLabTests: XCTestCase {
     private let day: TimeInterval = 24 * 60 * 60
     private var calendar: Calendar {
         var calendar = Calendar(identifier: .gregorian)
@@ -350,7 +350,7 @@ final class IntelligencePhase2Tests: XCTestCase {
     // MARK: Storage
 
     func testRecordsArePerProfileAndUpdateInPlace() async throws {
-        let store = IntelligenceStore(root: URL.temporaryDirectory.appending(component: "Phase2-\(UUID().uuidString)"))
+        let store = IntelligenceStore(root: URL.temporaryDirectory.appending(component: "IntelligenceLab-\(UUID().uuidString)"))
         let alice = IntelligenceProfile(id: "alice"), bob = IntelligenceProfile(id: "bob")
         var made = prediction(sciFi[0], created: now, estimates: [.average: 6, .taste: 7])
         try await store.savePrediction(made, alice)

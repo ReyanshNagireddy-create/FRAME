@@ -1,5 +1,5 @@
-// FRAME account deletion (production email accounts). NOT DEPLOYED YET: deploy it together with
-// the user-accounts migration once both are approved.
+// FRAME account deletion, for email accounts. FRAME 1.0 keeps profiles on the device, so it doesn't
+// call this. Deploy it when you turn on email sign-in.
 //
 // A signed-in viewer calls POST /functions/v1/delete-account with their session token. The
 // function confirms who they are from that token, removes their profile pictures, then deletes

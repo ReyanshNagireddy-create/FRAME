@@ -1,10 +1,10 @@
 import Foundation
 
-/// Where FRAME's backend lives (a Supabase project). Values come from Info.plist, filled in
-/// from `Config/Local.xcconfig`, so builds can point at different projects; `FRAMESupabase` builds the app's one SDK client from them. Both
-/// values are public by design: the publishable key only identifies the app, and every table is
-/// protected by row level security. Private credentials (the TMDB token, secret keys) live only
-/// in the backend.
+/// Where FRAME's backend lives (a Supabase project). Values come from Info.plist, filled in from
+/// `Config/Local.xcconfig`, so builds can point at different projects; `FRAMESupabase` builds the
+/// app's one SDK client from them. Both values are public by design: the publishable key only
+/// identifies the app, and every table is protected by row level security. Private credentials
+/// (the TMDB token, secret keys) live only in the backend.
 struct BackendConfig: Sendable, Equatable {
     let baseURL: URL
     let publishableKey: String
@@ -23,7 +23,6 @@ struct BackendConfig: Sendable, Equatable {
         else { return nil }
         self.init(baseURL: url, publishableKey: key)
     }
-
 }
 
 /// Failures FRAME's backend can report, phrased for people.

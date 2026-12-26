@@ -245,8 +245,8 @@ extension AccountClient {
                 }
             },
             delete: { _ in
-                // Deleting a Supabase user needs a server-side function (`delete-account`), which
-                // ships with the production sign-in once it's approved and deployed.
+                // Deleting a Supabase user needs a server-side function: `delete-account`, deployed
+                // together with email sign-in (off in FRAME 1.0).
                 do {
                     _ = try await client.functions.invoke(
                         "delete-account",
