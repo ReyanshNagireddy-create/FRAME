@@ -1,0 +1,6 @@
+project_id = "frame"
+
+# The catalog works before anyone has a session, so the platform's JWT check is off. The function
+# checks the project's publishable key itself, accepts only allow-listed routes, and rate-limits callers.
+[functions.catalog]
+verify_jwt = false

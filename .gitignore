@@ -1,37 +1,56 @@
+# macOS
 .DS_Store
 
 # Xcode
 xcuserdata/
 *.xcuserstate
+*.xcscmblueprint
 DerivedData/
 build/
 .build/
 .swiftpm/
 *.xcresult
+*.ipa
+*.dSYM.zip
+*.dSYM
 
-# Signing and anything private stays on your machine
+# Private settings and signing. Config/Local.example.xcconfig shows what goes in Local.xcconfig.
 Config/Local.xcconfig
 Secrets.xcconfig
 *.p8
 *.p12
+*.cer
+*.pem
+*.key
+*.certSigningRequest
 *.mobileprovision
+*.provisionprofile
+
+# Environment files. Server-side secrets belong in the backend, never in this repository.
 .env
 .env.*
+!.env.example
 
 # Supabase CLI state
 supabase/.temp/
 supabase/.branches/
 
-# Screenshots and recordings made while checking features
-docs/*-evidence/**/*.png
-docs/*-evidence/**/*.jpg
-docs/*-evidence/**/*.mov
-docs/*-evidence/**/*.mp4
+# Local databases, exports and logs
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.log
 
-# Working notes: briefs, plans and progress logs
-docs/catalog-requirements-checklist.md
-docs/cinema-evidence/IPHONE-TESTING.md
-docs/frillion/FRILLION_*.md
-docs/frillion-evidence/
-docs/intelligence/
-docs/superpowers/
+# Editors
+.idea/
+.vscode/
+*.swp
+
+# Scripts
+__pycache__/
+*.pyc
+node_modules/
+
+# Screenshots and recordings made while checking features
+docs/*-evidence/
