@@ -34,6 +34,11 @@ final class SnapshotTests: XCTestCase {
         assertScreen(AppView(store: store))
     }
 
+    /// On the narrowest iPhones iOS 18 runs on, both buttons stay readable.
+    func testFeaturedCardOnASmallPhone() {
+        assertScreen(FeaturedCardHarness(items: PlaceholderFeed.discover.spotlight), size: CGSize(width: 375, height: 560))
+    }
+
     func testOfflineNotice() {
         var state = appState()
         state.isOffline = true
@@ -348,6 +353,20 @@ final class SnapshotTests: XCTestCase {
         )
         controller.overrideUserInterfaceStyle = .dark
         return controller
+    }
+}
+
+private struct FeaturedCardHarness: View {
+    let items: [Recommendation]
+    @Namespace private var namespace
+
+    var body: some View {
+        SpotlightCarousel(
+            items: items, selection: .constant(items.first?.id), isSaved: { _ in true }, namespace: namespace,
+            onOpen: { _, _ in }, onToggleWatchlist: { _ in }
+        )
+        .frame(maxHeight: .infinity)
+        .background(FrameColor.canvas)
     }
 }
 

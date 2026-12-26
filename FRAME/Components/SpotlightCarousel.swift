@@ -83,7 +83,7 @@ private struct SpotlightCard: View {
                 }
                 .controlSize(.small)
                 .lineLimit(1)
-                .minimumScaleFactor(0.85)
+                .minimumScaleFactor(0.7)
             }
             .padding(FrameSpacing.sm)
             .background(.ultraThinMaterial)
