@@ -8,7 +8,7 @@ import XCTest
 /// shipped game inside a window of that size, on in-memory storage, and writes PNGs for a person to
 /// look at. Skipped unless asked for:
 ///
-///     TEST_RUNNER_FRILLION_CAPTURES=/tmp/captures tools/b.sh run FrillionLayoutCaptures
+///     TEST_RUNNER_FRILLION_CAPTURES=/tmp/captures xcodebuild test ... -only-testing:FRAMETests/FrillionLayoutCaptures
 @MainActor
 final class FrillionLayoutCaptures: XCTestCase {
     func testNarrowPhone() async throws { try await capture("375x667", CGSize(width: 375, height: 667), top: 20, bottom: 0) }
@@ -61,12 +61,17 @@ final class FrillionLayoutCaptures: XCTestCase {
         }
         func title() -> String { store.frillion.reel?.current.flatMap { CluePackLibrary.bundled.pack($0.movieID)?.title } ?? "" }
 
+        func checkOpening() { XCTAssertEqual(store.frillion.phase, .opening, "The day's first visit opens the curtains") }
         if reduced {
-            for i in 1...6 { try await shoot("0-opening-\(i)", after: 0.12) }
+            // This opening lasts 0.9 s, so it can be over by the last picture.
+            for i in 1...6 {
+                try await shoot("0-opening-\(i)", after: 0.12)
+                if i == 1 { checkOpening() }
+            }
         } else {
             try await Task.sleep(for: .seconds(1.5))
+            checkOpening()
         }
-        XCTAssertEqual(store.frillion.phase, .opening, "The day's first visit opens the curtains")
         game(.openingFinished)
         try await shoot("1-landing", after: 3.2)
         game(.playTapped)
