@@ -1,6 +1,8 @@
-# Virtual cinema trailer coverage (live run, 2026-12-20)
+# Trailer coverage in the 3D cinema
 
-Run with the production `TrailerSourceResolver`, FRAME's real catalog backend (TMDB) and Wikimedia's public APIs, from `FRAMETests/TrailerCoverageLiveTests` (`TEST_RUNNER_FRAME_TRAILER_COVERAGE=1`). Each direct trailer was opened in AVPlayer (`isPlayable`) before counting it. YouTube links and development test videos are not counted as 3D projection.
+One live run, on 2026-12-20.
+
+Run with the production `TrailerSourceResolver`, FRAME's real catalog backend (TMDB) and Wikimedia's public APIs, from `FRAMETests/TrailerCoverageLiveTests` (`TEST_RUNNER_FRAME_TRAILER_COVERAGE=1`). Each direct trailer was opened in AVPlayer (`isPlayable`) before counting it. YouTube links are not counted as 3D projection.
 
 | Result | Films |
 |---|---|
@@ -12,7 +14,7 @@ Run with the production `TrailerSourceResolver`, FRAME's real catalog backend (T
 | Temporary error | 0 |
 | Film not found on TMDB | 0 |
 
-Every direct trailer came from **Wikimedia Commons** (matched through Wikidata by TMDB id): 11 public-domain original trailers of classic films and 1 Creative Commons film (Sintel, CC BY 3.0). **No current or recent studio film, Marvel, Christopher Nolan, Telugu, Bollywood or other international title has a free, authorized direct trailer**; their official trailers are on YouTube, which the cinema links to.
+Every direct trailer came from **Wikimedia Commons** (matched through Wikidata by TMDB id): 11 public-domain original trailers of classic films and 1 Creative Commons film (Sintel, CC BY 3.0). **No current or recent studio film, Marvel, Christopher Nolan, Telugu, Bollywood or other international title has a free, authorized direct trailer**; their official trailers are on YouTube.
 
 ## Hollywood blockbusters (0 of 6 projected)
 
@@ -137,7 +139,9 @@ Every direct trailer came from **Wikimedia Commons** (matched through Wikidata b
 | Everything Everywhere All at Once (2022) | YouTube only | TMDB 545611 · verified YouTube trailer |
 
 Notes:
-- "YouTube only": the cinema shows its unavailable card with WATCH ON YOUTUBE (the film's verified official trailer).
-- "No verified trailer" (Lagaan): TMDB lists no YouTube trailer, so the card offers SEARCH ON YOUTUBE, labelled as a search.
+
+- **YouTube only**: the film's page offers the regular Watch Trailer button, which plays the official trailer in YouTube's own player. The 3D cinema isn't offered.
+- **No verified trailer** (Lagaan): TMDB listed no YouTube trailer on the day of the run.
 - King Kong's and Sintel's trailers come from the film's own Commons category rather than the Wikidata trailer link, so they rank as alternate trailers.
 - Commons' playable versions of these trailers are 360p MPEG-4 transcodes (the originals are WebM, which iOS can't play).
+- Sources change. Run the test again for current numbers.
