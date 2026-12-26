@@ -83,6 +83,7 @@ struct DiscoverFeedBuilder: Sendable {
                     !excluded.contains(title.id)
                         && !isFavorite(title, profile)
                         && title.artwork.poster != nil
+                        && belongs(title, in: plan.source)
                         // The top ten is a chart: its titles may appear in other rows too.
                         && (plan.source == .topTen || !used.contains(title.id))
                 }
@@ -119,7 +120,7 @@ struct DiscoverFeedBuilder: Sendable {
         let page = try await catalog.list(query, pageNumber)
         let shown = Set(section.items.map(\.id))
         let items = page.items
-            .filter { !shown.contains($0.id) && $0.artwork.poster != nil && !isFavorite($0, profile) }
+            .filter { !shown.contains($0.id) && $0.artwork.poster != nil && !isFavorite($0, profile) && belongs($0, in: source) }
             .map { recommendation(for: $0, source: source, profile: profile) }
         return (items, page.page < page.totalPages ? page.page + 1 : nil)
     }
@@ -408,6 +409,13 @@ struct DiscoverFeedBuilder: Sendable {
         guard let name else { return nil }
         if let picked = profile.favoritePerson(named: name) { return picked }
         return try? await catalog.findPerson(name)
+    }
+
+    /// "Coming Soon" holds new films: one first released over a year ago is a re-release, which only
+    /// makes sense next to its date, on the release calendar.
+    private func belongs(_ title: Title, in source: Source) -> Bool {
+        guard source == .upcoming, let released = title.releaseDate else { return true }
+        return released > now.addingTimeInterval(-365 * 86_400)
     }
 
     private func isFavorite(_ title: Title, _ profile: TasteProfile) -> Bool {

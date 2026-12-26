@@ -13,12 +13,13 @@ final class DiscoverFeedBuilderTests: XCTestCase {
         genres: [Genre] = [.drama],
         language: String = "English",
         poster: Bool = true,
-        rating: CommunityRating? = nil
+        rating: CommunityRating? = nil,
+        released: Date? = nil
     ) -> Title {
         Title(
             id: .tmdb(kind, id),
             name: name,
-            releaseDate: nil,
+            releaseDate: released,
             genres: genres,
             originalLanguage: language,
             rating: rating,
@@ -140,6 +141,24 @@ final class DiscoverFeedBuilderTests: XCTestCase {
         let ids = Set(([feed.featured] + feed.spotlight + feed.sections.flatMap(\.items)).map(\.id))
         XCTAssertFalse(ids.contains(favorite.id), "A saved favorite")
         XCTAssertFalse(ids.contains(named.id), "A favorite named in the taste profile")
+    }
+
+    /// TMDB lists a classic's return to theaters as an upcoming release under its original year. The
+    /// release calendar shows the date it returns; a poster row can't, so it only holds new films.
+    func testComingSoonLeavesOutReReleases() async throws {
+        let classic = Self.title(77_001, "Back in Theaters", released: now.addingTimeInterval(-50 * 365 * 86_400))
+        let openedAbroad = Self.title(77_002, "Opened Abroad", released: now.addingTimeInterval(-40 * 86_400))
+        let catalog = stubCatalog(extra: { $0 == .upcoming ? [classic, openedAbroad] : [] })
+        let builder = DiscoverFeedBuilder(catalog: catalog, now: now)
+
+        let feed = try await builder.build(profile: profile, favorites: [])
+        var row = try XCTUnwrap(feed.sections.first { $0.source == .upcoming })
+        XCTAssertEqual(row.items.first?.id, openedAbroad.id)
+        XCTAssertFalse(row.items.contains { $0.id == classic.id })
+
+        row.items = []
+        let more = try await builder.more(for: row, profile: profile)
+        XCTAssertFalse(more.items.contains { $0.id == classic.id }, "Nor on the row's later pages")
     }
 
     func testTitlesWithoutPostersAreLeftOutOfRows() async throws {
