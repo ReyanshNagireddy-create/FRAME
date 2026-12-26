@@ -47,6 +47,15 @@ final class TrailerTests: XCTestCase {
         XCTAssertEqual(ordinary.first?.youtubeKey, "islands0001", "Only whole words mark a special cut")
     }
 
+    /// TMDB renames a video "NOT AVAILABLE" once YouTube has removed it.
+    func testVideosTMDBMarksAsRemovedAreLeftOut() {
+        let trailers = TMDBMapper.trailers(TMDBVideos(results: [
+            Self.video("removed0001", published: "2025-05-19T17:39:14.000Z", name: "NOT AVAILABLE"),
+            Self.video("working0001", official: false, published: "2012-04-13T15:07:35.000Z", name: "Not Available in Stores Official Trailer"),
+        ]))
+        XCTAssertEqual(trailers.map(\.youtubeKey), ["working0001"])
+    }
+
     func testTeasersAreTheFallbackWhenThereIsNoTrailer() {
         let ordered = TMDBMapper.trailers(TMDBVideos(results: [Self.video("unoffTeaser", type: "Teaser", official: false), Self.video("offclTeaser", type: "Teaser")]))
         XCTAssertEqual(ordered.first?.youtubeKey, "offclTeaser")

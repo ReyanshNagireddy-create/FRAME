@@ -336,6 +336,7 @@ enum TMDBMapper {
     static func trailers(_ videos: TMDBVideos?) -> [Trailer] {
         let candidates = (videos?.results ?? []).compactMap { video -> Trailer? in
             guard video.site == "YouTube", video.type == "Trailer" || video.type == "Teaser",
+                  video.name.caseInsensitiveCompare("NOT AVAILABLE") != .orderedSame, // TMDB's name for a removed video
                   YouTubeEmbed.isValid(video.key),
                   let url = URL(string: "https://www.youtube.com/watch?v=\(video.key)")
             else { return nil }
